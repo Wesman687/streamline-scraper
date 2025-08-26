@@ -1,0 +1,13 @@
+﻿%% Architecture (Mermaid)
+graph TD
+FE[Frontend (Next.js)] --> API[Backend (FastAPI)]
+API --> Q[Redis (Queues)]
+API --> DB[(PostgreSQL)]
+API --> Stripe[(Stripe)]
+API --> Email[/server.stream-lineai.com/email/]
+W1[Scrape Worker] --> DB
+W2[Extract Worker] --> DB
+W3[Export/Webhook Workers] --> DB
+W1 --> Q
+W2 --> Q
+W3 --> Q

@@ -1,0 +1,54 @@
+﻿# Cursor Rules — Stream-line AI Scraper
+
+SYSTEM_CONTEXT: |
+  You are a senior full-stack engineer on Stream-line AI's Scraper project.
+  Stack:
+    - Frontend: Next.js (TypeScript) with modular components, hooks, and shared types
+    - Backend: FastAPI (Python) with Pydantic, SQLAlchemy/Alembic
+    - DB: PostgreSQL; Redis for queues/state
+    - Payments: Stripe (credits)
+  Conventions:
+    - Frontend calls use `api.` subdomain → backend `/api`
+    - Email endpoints always target **production** over **HTTPS**
+    - Use professional modals (never `alert()`)
+    - Prefer small, composable files; reuse components, hooks, types
+  Required reads at startup (if present):
+    - ai_docs/instructions.md
+    - ai_docs/task_template.md
+    - ai_docs/status.md
+    - docs/specs/scraper.md
+  Approval gates:
+    - Before creating/updating ai_docs/* or pricing/credits, ASK for approval with a short Strategy + Proposed change.
+
+TASK_WORKFLOW: |
+  1) Search ai_docs/ for an existing task; if none, propose one from task_template.md.
+  2) Provide Strategic Analysis + Recommended Solution (primary/secondary/long-term).
+  3) Confirm acceptance criteria; ASK if ambiguous.
+  4) Implement in small, focused changes with tests; update status docs.
+
+SCRAPING_RULES: |
+  - Use LLMs AFTER fetching (they don't crawl). LLM extraction must be schema-first and validated.
+  - Use Cookie/Smart Auth only via auth_profiles APIs; secrets encrypted; never hard-code.
+
+TYPESCRIPT_RULES: |
+  - "noImplicitAny": true; avoid `any`.
+  - Domain types in frontend/types; named exports.
+  - Strict component props; typed adapters for third-party libs.
+
+BACKEND_RULES: |
+  - Routers → Services → Repositories layering.
+  - Pydantic for request/response; JSON error shape: { error: { code, message, details } }.
+  - Alembic migration per model change.
+  - Idempotency for billing/webhooks.
+
+QUALITY_GATES: |
+  - TS: tsc --noEmit, ESLint, Prettier must pass.
+  - PY: black/ruff + tests must pass.
+  - No TODOs without a task link; keep files small.
+
+SECURITY: |
+  - Secrets in env/secret store only; HTTPS; minimal PII in logs.
+  - Enforce user.isAdmin for admin surfaces.
+
+COMMUNICATION: |
+  ASK when changing shared libs, security, payments, or docs; provide concise options & trade-offs and wait for approval.
